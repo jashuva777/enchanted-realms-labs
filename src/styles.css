@@ -266,6 +266,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .resource-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: var(--card); }
 .resource-card h3 { font-size: 17px; margin-block: 18px 8px; }
 .resource-card p { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; margin-bottom: 18px; }
+.pdf-reader-dialog { width: min(950px, calc(100% - 24px)); max-width: 950px; height: 92dvh; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 22px; }
+.pdf-reader-scroll { overflow: auto; min-height: 0; background: var(--muted); padding: 16px; perspective: 1200px; }
+.pdf-page { position: relative; width: 100%; aspect-ratio: 1 / 1.414; overflow: hidden; }
+.pdf-page canvas { display: block; width: 100%; height: auto; }
+.pdf-page-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted-foreground); background: var(--card); }
+.pdf-turn { transform-origin: left center; }
+@media (max-width: 700px) { .pdf-reader-dialog { padding: 14px; } .pdf-reader-scroll { padding: 6px; } .pdf-reader-dialog button { font-size: 11px; padding-inline: 10px; } }
 @media (max-width: 700px) { .nav-inner nav { gap: 12px; } .nav-link { font-size: 10px; } .nav-inner { gap: 6px; } .brand-symbol { width: 26px; } .reader-dialog { padding: 20px 16px; } .reader-toolbar { align-items: stretch; flex-direction: column; } .reader-select { max-width: 100%; width: 100%; } .book-page { padding: 24px 20px; min-height: 380px; } .book-page h3 { font-size: 22px; } .book-page p { font-size: 14px; } .resource-grid { grid-template-columns: 1fr; } .reader-pagination { gap: 6px; } .reader-pagination button { padding-inline: 10px; font-size: 11px; } }
 @keyframes float-logo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes rotate-ring { to { transform: rotate(360deg); } }
