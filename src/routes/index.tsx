@@ -5,15 +5,21 @@ import { ArrowUpRight, ArrowRight, ArrowDown, Network, Layers3, Code2, Database,
 import { Button } from '@/components/ui/button';
 import { ModuleReader } from '@/components/portal/ModuleReader';
 import { VivaPractice, QuestionPapers } from '@/components/portal/StudyPractice';
+import { PdfModuleReader } from '@/components/portal/PdfModuleReader';
+import { ExperimentManager } from '@/components/portal/ExperimentManager';
+import { uploadedModules } from '@/lib/uploaded-modules';
+import { experimentCatalogQuery } from '@/lib/experiment-queries';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import portrait from '@/assets/sangam-jashuva.jpeg.asset.json';
 import notes from '@/assets/course-notes.json';
 import { resources } from '@/lib/syllabus';
 import logo from '@/assets/mbu-logo.png.asset.json';
 import { PortalNav, PortalFooter, Socials } from '@/components/portal/PortalChrome';
-import { modules, experiments, tools, pageMeta } from '@/lib/portal-data';
+import { modules, tools, pageMeta } from '@/lib/portal-data';
 
 const DataScene = lazy(() => import('@/components/portal/DataScene'));
 export const Route = createFileRoute('/')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(experimentCatalogQuery),
   head: () => pageMeta('Data Science Learning Portal — Sangam Jashuva · MBU', 'Explore five MBU Data Science syllabus modules, PDF notes, eight interactive Python experiments, viva practice, and module-wise 2-mark and 8-mark practice question papers.'),
   component: Index,
 });
@@ -28,9 +34,11 @@ function PhotoSlot({ professor = false }: { professor?: boolean }) {
   return <div className="professor-avatar">SB{exists && <img src="/professor.jpg" alt="Mr. S. Bosu Babu" />}</div>;
 }
 function Index() {
+  const { data: experiments } = useSuspenseQuery(experimentCatalogQuery);
   const [mounted, setMounted] = useState(false);
   const [typed, setTyped] = useState('');
   const [lesson, setLesson] = useState<number | null>(null);
+  const [pdfModule, setPdfModule] = useState<number | null>(null);
   const reduced = useReducedMotion();
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
@@ -69,8 +77,10 @@ function Index() {
       </div></section>
       <section id="modules" className="page-section"><div className="portal-container"><Reveal><div className="section-heading"><div><div className="eyebrow"><BookOpen size={12} />THE FOUNDATION</div><h2>A little theory. A lot of possibility.</h2><p>Five modules · Your complete Data Science syllabus, across 45 periods.</p></div><span className="section-caption"><span className="status-dot" />05 MODULES</span></div></Reveal>
         <div className="module-grid">{modules.map((module, i) => { const Icon = icons[i] ?? BookOpen; const pdf = notes.modules.find(item => item.number === module.number); return <Reveal key={module.title}><motion.article className="module-card syllabus-card" whileHover={reduced ? {} : { rotateX: 3, rotateY: -3, y: -3 }}><div className="flex items-center justify-between"><div className="module-icon"><Icon size={19} /></div><span className="font-mono text-[9px] text-muted-foreground">{module.periods} PERIODS</span></div><div className="module-label">MODULE {module.number}</div><h3>{module.title}</h3><p>{module.description}</p><div className="syllabus-footer"><Button variant="link" size="sm" className="pl-0" onClick={() => setLesson(i)} aria-label={`Read Module ${module.number}`}><BookOpen />Read topics<ArrowRight /></Button>{pdf && <Button asChild variant="ghost" size="icon"><a href={pdf.url} download={`mbu-module-${module.number}-notes.pdf`} aria-label={`Download Module ${module.number} PDF notes`} title="Download PDF notes"><Download /></a></Button>}<span className="module-number">{module.pages.length} TOPICS</span></div></motion.article></Reveal>; })}</div>
+        <div className="mt-10"><h3 className="mb-5 text-xl font-medium">Complete module documents</h3><div className="resource-grid">{uploadedModules.map((module, index) => <article key={module.number} className="resource-card"><div className="flex justify-between"><BookOpen className="text-primary" size={22} /><span className="font-mono text-xs text-muted-foreground">{module.pages} PAGES</span></div><p className="mb-0 mt-4 font-mono text-xs text-gold">MODULE {module.number}</p><h3>{module.title}</h3><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => setPdfModule(index)} aria-label={`Read complete Module ${module.number}`}><BookOpen />Read document</Button><Button asChild size="icon" variant="ghost"><a href={module.asset.url} download={module.asset.original_filename} aria-label={`Download complete Module ${module.number} PDF`} title="Download PDF"><Download /></a></Button></div></article>)}</div></div>
       </div></section>
       <section id="experiments" className="page-section"><div className="portal-container"><Reveal><div className="section-heading"><div><div className="eyebrow"><FlaskConical size={12} />LEARNING BY DOING</div><h2>Meet your next experiment.</h2><p>From your first dataset to your first model. One discovery at a time.</p></div><span className="section-caption"><Code2 size={13} />PYTHON LAB</span></div></Reveal>
+        <ExperimentManager experiments={experiments} />
         <div className="experiment-grid">{experiments.map(exp => <Reveal key={exp.id}><article className="experiment-card"><div className="flex items-center justify-between"><span className="font-mono text-[10px] text-primary">{exp.id}</span><span className="font-mono text-[8px] text-muted-foreground">{exp.tag}</span></div><h3>{exp.title}</h3><p>{exp.description}</p><div className="experiment-footer"><span className="flex items-center gap-1.5 font-mono text-[9px] text-muted-foreground"><Clock3 size={12} />{exp.duration}</span><Button asChild variant="link" size="sm" className="pr-0 text-[11px]"><Link to="/experiments/$experimentId" params={{ experimentId: exp.id }}>Open lab<ArrowUpRight /></Link></Button></div></article></Reveal>)}</div>
       </div></section>
       <section id="tools" className="page-section"><div className="portal-container"><Reveal><div className="section-heading"><div><div className="eyebrow"><Cpu size={12} />YOUR DATA TOOLKIT</div><h2>Good questions. Great tools.</h2><p>The essentials for every step of your data science journey.</p></div><span className="section-caption"><Sparkles size={13} />07 ESSENTIALS</span></div></Reveal><Reveal className="tool-grid">{tools.map(tool => <a key={tool.name} className="tool-card" href={tool.url} target="_blank" rel="noopener noreferrer" title={`${tool.name} documentation`}><span className="tool-symbol">{tool.symbol}</span><span className="text-[12px]">{tool.name}</span><span className="flex items-center gap-1 font-mono text-[8px] text-muted-foreground">DOCUMENTATION<ArrowUpRight size={10} /></span></a>)}</Reveal></div></section>
@@ -79,5 +89,6 @@ function Index() {
       <QuestionPapers />
     </main><PortalFooter />
     {lesson !== null && modules[lesson] && <ModuleReader key={lesson} module={modules[lesson]} close={() => setLesson(null)} />}
+    {pdfModule !== null && uploadedModules[pdfModule] && <PdfModuleReader key={pdfModule} module={uploadedModules[pdfModule]} close={() => setPdfModule(null)} />}
   </>;
 }
