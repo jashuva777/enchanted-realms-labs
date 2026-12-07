@@ -56,7 +56,7 @@ export function PdfModuleReader({ module, close }: { module: UploadedModule; clo
         const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
         pdf.GlobalWorkerOptions.workerSrc = worker.default;
         if (cancelled) return;
-        const loading = pdf.getDocument(module.asset.url);
+        const loading = pdf.getDocument({ url: module.asset.url });
         task = loading;
         const result = await loading.promise;
         if (!cancelled) setDocument(result);
