@@ -43,8 +43,8 @@ export function LabPage({ experiment }: { experiment: typeof experiments[number]
     timer.current = setTimeout(() => { stop(); setError(true); setOutput('Execution timed out after 90 seconds. Check your code and run again.'); setStatus('Timed out'); }, 90000);
     worker.current.postMessage({ code, files: experiment.files?.filter(file => file.runtime).map(file => ({ ...file, url: new URL(file.url, window.location.origin).href })) ?? [] });
   }
-  return <><PortalNav lab /><main className="portal-container lab-main">
-    <Button asChild variant="ghost" className="mb-8 pl-0 text-muted-foreground"><Link to="/" hash="experiments"><ArrowLeft />All experiments</Link></Button>
+  return <><PortalNav lab cloud={experiment.id.startsWith('CC-')} /><main className="portal-container lab-main">
+    <Button asChild variant="ghost" className="mb-8 pl-0 text-muted-foreground"><Link to="/" search={{ subject: experiment.id.startsWith('CC-') ? 'cloud-computing' : 'data-science' }} hash="experiments"><ArrowLeft />All experiments</Link></Button>
     <div className="eyebrow"><Terminal size={13} />{experiment.id} <span className="text-muted-foreground">/ {experiment.tag}</span></div>
     <h1 className="mt-4 text-4xl font-medium max-sm:text-3xl">{experiment.title}</h1><p className="mt-3 text-sm text-muted-foreground">{experiment.description}</p>
     {experiment.notice && <p className="mt-4 text-sm text-gold">{experiment.notice}</p>}

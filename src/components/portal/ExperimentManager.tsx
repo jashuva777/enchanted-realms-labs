@@ -14,7 +14,7 @@ import { editorAccess, saveExperiment, deleteExperiment } from '@/lib/experiment
 import type { Experiment } from '@/lib/portal-data';
 import '@lovable.dev/cloud-auth-js/styles.css';
 
-export function ExperimentManager({ experiments }: { experiments: Experiment[] }) {
+export function ExperimentManager({ experiments, available }: { experiments: Experiment[]; available: boolean }) {
   const [opened, setOpened] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [editor, setEditor] = useState(false);
@@ -31,7 +31,7 @@ export function ExperimentManager({ experiments }: { experiments: Experiment[] }
   const deleteFn = useServerFn(deleteExperiment);
   const queryClient = useQueryClient();
   useEffect(() => {
-    if (!opened) return;
+    if (!opened || !available) return;
     let active = true;
     setChecking(true);
     void supabase.auth.getUser().then(async ({ data }) => {
@@ -44,7 +44,7 @@ export function ExperimentManager({ experiments }: { experiments: Experiment[] }
       if (active) setChecking(false);
     });
     return () => { active = false; };
-  }, [opened, access]);
+  }, [opened, available, access]);
   async function signIn(event: FormEvent) {
     event.preventDefault(); setBusy(true); setAuthMessage('');
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -79,6 +79,7 @@ export function ExperimentManager({ experiments }: { experiments: Experiment[] }
   return <>
     <Button variant="outline" size="sm" onClick={() => { setOpened(!opened); setMessage(''); }}><Pencil />{opened ? 'Close editing' : 'Edit experiments'}</Button>
     {opened && <div className="experiment-manager mt-6 border-y border-border py-6">
+      {!available && <p role="status" className="mb-4 text-sm text-gold">Experiment editing is temporarily unavailable while the cloud connection recovers.</p>}
       {checking ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin" size={16} />Checking editor access…</p> : !signedIn ? <div className="max-w-md"><h3 className="mb-4 text-lg font-medium">Editor sign-in</h3><form onSubmit={signIn} className="space-y-3"><Label htmlFor="editor-email">Email</Label><Input id="editor-email" type="email" required value={email} onChange={event => setEmail(event.target.value)} autoComplete="email" /><Label htmlFor="editor-password">Password</Label><Input id="editor-password" type="password" required value={password} onChange={event => setPassword(event.target.value)} autoComplete="current-password" /><div className="flex flex-wrap items-center gap-3"><Button type="submit" disabled={busy}>Sign in</Button><Button asChild variant="link"><Link to="/auth">Create account / Reset password</Link></Button></div></form><div className="mt-4 flex flex-wrap gap-3"><Button variant="outline" onClick={() => void social('google')}>Continue with Google</Button><Button className="lovable-auth-button" onClick={() => void social('lovable')}>Continue with Lovable</Button></div></div> : !editor ? <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">This account is not an approved editor. Your shared experiments are protected.</p><Button variant="outline" size="sm" onClick={async () => { await supabase.auth.signOut(); setSignedIn(false); setEditor(false); }}><LogOut />Sign out</Button></div> : <><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><span className="flex items-center gap-2 text-sm text-primary"><ShieldCheck size={16} />Shared portal editor</span><div className="flex gap-2"><Button size="sm" onClick={create}><Plus />Add experiment</Button><Button variant="ghost" size="icon" aria-label="Sign out of editor" title="Sign out" onClick={async () => { await supabase.auth.signOut(); setSignedIn(false); setEditor(false); }}><LogOut /></Button></div></div><div className="divide-y divide-border">{experiments.map(item => <div key={item.id} className="flex items-center gap-3 py-3"><span className="font-mono text-xs text-primary">{item.id}</span><span className="min-w-0 flex-1 text-sm">{item.title}</span><Button variant="ghost" size="icon" aria-label={`Edit ${item.id}`} title="Edit experiment" onClick={() => { setDraft(structuredClone(item)); setMessage(''); }}><Pencil size={16} /></Button><Button variant="ghost" size="icon" className="text-destructive" aria-label={`Delete ${item.id}`} title="Delete experiment" onClick={() => setRemove(item)}><Trash2 size={16} /></Button></div>)}</div></>}
       {authMessage && <p role="alert" className="mt-3 text-sm text-destructive">{authMessage}</p>}{message && !draft && <p role="status" className="mt-3 text-sm text-primary">{message}</p>}
     </div>}

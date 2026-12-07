@@ -28,6 +28,8 @@ function PdfPage({ document, number }: { document: PDFDocumentProxy; number: num
     void document.getPage(number).then(page => {
       if (stopped || !canvas.current) return;
       const viewport = page.getViewport({ scale: 1.5 });
+      canvas.current.width = Math.ceil(viewport.width);
+      canvas.current.height = Math.ceil(viewport.height);
       task = page.render({ canvas: canvas.current, viewport });
       return task.promise;
     }).then(() => { if (!stopped) setReady(true); }).catch(() => { if (!stopped) setError('This page could not load. Reopen the document to try again.'); });

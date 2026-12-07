@@ -8,16 +8,18 @@ import { mergeExperimentCatalog } from '@/lib/experiment-catalog';
 export const listExperiments = createServerFn({ method: 'GET' }).handler(async () => {
   const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
   const url = process.env['SUPABASE_URL'];
-  if (!key || !url) throw new Error('The experiment library is unavailable.');
+  if (!key || !url) return { experiments: mergeExperimentCatalog([]), available: false };
   const client = createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => {
     const headers = new Headers(init?.headers);
     if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization');
     headers.set('apikey', key);
     return fetch(input, { ...init, headers });
   } } });
-  const { data, error } = await client.from('experiment_changes').select('id,content,deleted');
-  if (error) throw new Error('The experiment library could not load.');
-  return mergeExperimentCatalog(data ?? []);
+  try {
+    const { data, error } = await client.from('experiment_changes').select('id,content,deleted');
+    if (error) return { experiments: mergeExperimentCatalog([]), available: false };
+    return { experiments: mergeExperimentCatalog(data ?? []), available: true };
+  } catch { return { experiments: mergeExperimentCatalog([]), available: false }; }
 });
 
 const secureUrl = z.string().refine(value => {

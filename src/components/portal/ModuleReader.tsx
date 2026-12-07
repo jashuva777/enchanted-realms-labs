@@ -5,12 +5,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import type { SyllabusModule } from '@/lib/syllabus';
 import notes from '@/assets/course-notes.json';
-export function ModuleReader({ module, close }: { module: SyllabusModule; close: () => void }) {
+export function ModuleReader({ module, close, pdfUrl }: { module: SyllabusModule; close: () => void; pdfUrl?: string }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const reduced = useReducedMotion();
   const topic = module.pages[index];
-  const pdf = notes.modules.find(item => item.number === module.number);
+  const pdf = pdfUrl ? { url: pdfUrl } : notes.modules.find(item => item.number === module.number);
   function turn(next: number) { if (next < 0 || next >= module.pages.length) return; setDirection(next > index ? 1 : -1); setIndex(next); }
   if (!topic) return null;
   return <Dialog open onOpenChange={open => { if (!open) close(); }}><DialogContent className="reader-dialog" onKeyDown={e => { if (e.target instanceof HTMLSelectElement) return; if (e.key === 'ArrowRight') turn(index + 1); if (e.key === 'ArrowLeft') turn(index - 1); }}><DialogHeader><p className="eyebrow"><BookOpen size={12} />MODULE {module.number} · {module.periods} PERIODS</p><DialogTitle className="pt-2 text-2xl leading-snug">{module.title}</DialogTitle><DialogDescription>{module.description}</DialogDescription></DialogHeader>

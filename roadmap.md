@@ -1,11 +1,16 @@
 # Portal roadmap
-- [ ] Check LinkedIn and Instagram opening and add the course mentor website.
+- [x] Add Subjects beside Question Papers with Data Science and Cloud Computing selection.
+- [x] Derive Cloud Computing modules, experiments, tools, resources, viva and 2/8-mark questions from the uploaded course document.
+- [x] Verify subject switching on desktop/mobile, handout reading, all twelve local practice labs, edited code and preserved Data Science content.
+- [x] Check LinkedIn and Instagram destinations, explain preview restrictions, and add the course mentor website.
 - [x] Add searchable Viva Practice beside Resources with revealable answers.
 - [x] Add Question Papers beside Viva Practice with module-wise 2-mark and 8-mark questions covering all supplied topics.
 - [x] Verify practice filters, answer controls, and navigation.
-- [ ] Add the five supplied PDF modules with scrolling, page-turning and original PDF downloads.
-- [ ] Add an experiment edit option with add/delete controls and saved changes.
-- [ ] Verify the uploaded module reader and experiment management flows.
+- [x] Add the five supplied PDF modules with scrolling, page-turning and original PDF downloads.
+- [x] Add an experiment edit option with add/delete controls and saved changes.
+- [x] Verify signed-in experiment add/edit/delete and run saved/edited Python with a temporary editor; remove test data and access.
+- [ ] Approve the portal owner's editor account after they create/sign in to an account.
+- [x] Verify uploaded module readers, practice, original labs, and signed-out editing state.
 - [x] Add code-only Experiments 7 and 8 from supplied documents, correct errors, and provide related videos.
 - [x] Verify each new part and edited code in the portal.
 - [x] Add supplied Experiment 6 variants; flag empty 6G source without inventing its content.
