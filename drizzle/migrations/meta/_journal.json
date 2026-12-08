@@ -8,6 +8,13 @@
       "when": 1792992995826,
       "tag": "0000_shared_experiment_management",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796708038788,
+      "tag": "0001_personal_experiments",
+      "breakpoints": true
     }
   ]
 }

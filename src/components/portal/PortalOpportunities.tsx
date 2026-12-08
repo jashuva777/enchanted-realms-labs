@@ -1,0 +1,15 @@
+import { ArrowUpRight, Compass, GraduationCap, Trophy } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { careerPaths, hackathons, skillCourses } from '@/lib/portal-opportunities';
+
+export function HackathonSection() {
+  return <section id="hackathon" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><Trophy size={14} />BUILD WITH A TEAM</div><h2>Hackathons</h2><p>Browse official challenges and choose a problem worth solving.</p></div><span className="section-caption">IDEAS → PROTOTYPES</span></div><div className="resource-grid">{hackathons.map(item => <article key={item.title} className="resource-card"><Trophy className="text-gold" size={22} /><h3>{item.title}</h3><p>{item.description}</p><Button asChild variant="outline" size="sm"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight /></a></Button></article>)}</div></div></section>;
+}
+
+export function SkillLearnSection() {
+  return <section id="skill-learn" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><GraduationCap size={14} />KEEP BUILDING</div><h2>Skill Learn</h2><p>Guided practice for the programming, data and cloud tools in your courses.</p></div><span className="section-caption">LEARN · PRACTICE · BUILD</span></div><div className="tool-grid skill-grid">{skillCourses.map(item => <a key={item.title} className="tool-card skill-card" href={item.url} target="_blank" rel="noopener noreferrer"><span className="tool-symbol">{item.title.slice(0, 2)}</span><span className="text-center text-[12px]">{item.title}</span><span className="text-center text-[10px] text-muted-foreground">{item.description}</span><span className="flex items-center gap-1 font-mono text-[8px] text-primary">{item.label}<ArrowUpRight size={10} /></span></a>)}</div></div></section>;
+}
+
+export function CareersSection() {
+  return <section id="careers" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><Compass size={14} />PATHWAYS IN COMPUTING</div><h2>Careers</h2><p>Explore roles, build relevant projects and compare real job requirements.</p></div><span className="section-caption">DATA · CLOUD · SOFTWARE</span></div><div className="resource-grid">{careerPaths.map(item => <article key={item.title} className="resource-card"><Compass className="text-primary" size={22} /><p className="mb-0 mt-4 font-mono text-[10px] text-gold">{item.focus}</p><h3>{item.title}</h3><p>{item.description}</p><Button asChild variant="outline" size="sm"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title === 'Find opportunities' ? 'Browse job listings' : 'Explore skills'}<ArrowUpRight /></a></Button></article>)}</div></div></section>;
+}

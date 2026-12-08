@@ -39,6 +39,34 @@ export type Database = {
         }
         Relationships: []
       }
+      personal_experiments: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          owner_id: string
+          subject_code: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          id?: string
+          owner_id: string
+          subject_code: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          owner_id?: string
+          subject_code?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
