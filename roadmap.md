@@ -1,11 +1,10 @@
 # Portal roadmap
-- [ ] Add owner-only saved personal experiments with a runnable compiler and secure sign-in.
-- [ ] Add Hackathon, Skill Learn, and Careers sections.
-- [ ] Put Data Science / Cloud Computing switching in the top navigation.
-- [ ] Verify saving and running a personal lab, both subjects, new sections, and mobile navigation.
-- [ ] Add a personal saved-experiment compiler and account-scoped save/delete options.
-- [ ] Add Hackathon, Skill Learn and Careers sections.
-- [ ] Put subject switching at the top and verify all subjects, links and saved labs.
+- [ ] Place Subjects between Home and Modules, and add Hands-on Certifications beside Careers.
+- [ ] Finish personal experiment save/compiler, Hackathon, Skill Learn, Careers and new-section wiring.
+- [ ] Verify the complete navigation, saved private labs, and phone layout.
+- [ ] Place Subjects between Home and Modules, and add Hands-on Certifications beside Careers.
+- [ ] Finish personal experiment save/compiler, Hackathon, Skill Learn, Careers and new-section wiring.
+- [ ] Verify the complete navigation, saved private labs, and phone layout.
 - [x] Add Subjects beside Question Papers with Data Science and Cloud Computing selection.
 - [x] Derive Cloud Computing modules, experiments, tools, resources, viva and 2/8-mark questions from the uploaded course document.
 - [x] Verify subject switching on desktop/mobile, handout reading, all twelve local practice labs, edited code and preserved Data Science content.
