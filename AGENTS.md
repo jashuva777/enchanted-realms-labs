@@ -20,3 +20,5 @@
 - Store shared experiment overrides and deletion markers in Cloud with admin-role RLS and authenticated server functions, because editing must persist for everyone without allowing public writes or replacing original supplied catalogs.
 - Select the portal subject through the validated home-page search parameter and supply subject-specific catalogs to shared readers and practice views, because subject links must survive refresh without mixing course material.
 - Keep Cloud Computing lab IDs in the CC namespace and label browser exercises as local practice with original platform procedures, because a browser worker cannot provision VMs or real cloud accounts.
+- Store each learner’s private experiments in owner-scoped Cloud rows and expose CRUD only through authenticated server functions, because saved compiler work must remain private across devices.
+- Keep portal opportunity resources in browser-safe catalog data and render them on the home route, because hackathons, skills, certifications and careers share subject navigation without being syllabus modules.

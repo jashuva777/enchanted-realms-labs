@@ -280,4 +280,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes colour-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @media (max-width: 1000px) { .hero-layout { gap: 30px; grid-template-columns: 1fr 300px; } .hero h1 { font-size: 53px; } .course-stats { gap: 20px; } .course-stats > div { padding-left: 18px; } .tool-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 700px) { .portal-container { width: calc(100% - 36px); } .nav-inner { height: 70px; gap: 12px; } .nav-word { display: none; } .nav-link { font-size: 11px; padding: 25px 0; } .nav-status { display: none; } .hero-layout { grid-template-columns: 1fr; padding-block: 38px 70px; gap: 40px; } .university-logo { width: 185px; } .hero h1 { font-size: 46px; } .hero-scene { height: 610px; opacity: .65; } .student-card { width: 100%; max-width: 420px; margin-inline: auto; } .hero-meta { gap: 16px; flex-wrap: wrap; font-size: 9px; } .hero-bottom { font-size: 8px; } .course-strip-inner { align-items: start; flex-direction: column; padding-block: 25px; gap: 26px; } .course-stats { width: 100%; justify-content: space-between; } .course-stats > div { padding-left: 15px; } .course-stats strong { font-size: 20px; } .module-grid, .experiment-grid { grid-template-columns: 1fr; } .page-section { padding-block: 45px; } .section-heading h2 { font-size: 27px; } .section-heading { align-items: start; } .section-caption { font-size: 8px; } .tool-grid { grid-template-columns: repeat(3, 1fr); } .site-footer { flex-wrap: wrap; } .lab-grid { grid-template-columns: 1fr; } .lab-info { order: 2; } .code-editor { font-size: 11px; } .hero-actions { gap: 9px; } .hero-actions a { padding-inline: 15px; font-size: 11px; } }
+.top-subject-switch { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; white-space: nowrap; }
+.top-subject-switch .subject-option { height: 30px; padding-inline: 8px; font-size: 11px; }
+.skill-grid { grid-template-columns: repeat(4, 1fr); }
+.skill-card { min-height: 210px; }
+.skill-card > span:nth-child(3) { line-height: 1.65; }
+@media (max-width: 700px) {
+  .nav-inner { height: auto; min-height: 70px; gap: 6px; flex-wrap: wrap; padding-block: 8px; }
+  .top-subject-switch { margin-left: auto; }
+  .top-subject-switch .subject-option { padding-inline: 6px; font-size: 10px; }
+  .portal-section-nav { order: 3; flex-basis: 100%; gap: 15px; }
+  .nav-link { padding-block: 16px; }
+  .nav-link.is-current::after { bottom: 8px; }
+  .tool-grid.skill-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

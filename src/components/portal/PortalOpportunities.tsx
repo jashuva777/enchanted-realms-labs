@@ -1,6 +1,6 @@
-import { ArrowUpRight, Compass, GraduationCap, Trophy } from 'lucide-react';
+import { ArrowUpRight, Award, Compass, GraduationCap, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { careerPaths, hackathons, skillCourses } from '@/lib/portal-opportunities';
+import { careerPaths, certificationPaths, hackathons, skillCourses } from '@/lib/portal-opportunities';
 
 export function HackathonSection() {
   return <section id="hackathon" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><Trophy size={14} />BUILD WITH A TEAM</div><h2>Hackathons</h2><p>Browse official challenges and choose a problem worth solving.</p></div><span className="section-caption">IDEAS → PROTOTYPES</span></div><div className="resource-grid">{hackathons.map(item => <article key={item.title} className="resource-card"><Trophy className="text-gold" size={22} /><h3>{item.title}</h3><p>{item.description}</p><Button asChild variant="outline" size="sm"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight /></a></Button></article>)}</div></div></section>;
@@ -12,4 +12,8 @@ export function SkillLearnSection() {
 
 export function CareersSection() {
   return <section id="careers" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><Compass size={14} />PATHWAYS IN COMPUTING</div><h2>Careers</h2><p>Explore roles, build relevant projects and compare real job requirements.</p></div><span className="section-caption">DATA · CLOUD · SOFTWARE</span></div><div className="resource-grid">{careerPaths.map(item => <article key={item.title} className="resource-card"><Compass className="text-primary" size={22} /><p className="mb-0 mt-4 font-mono text-[10px] text-gold">{item.focus}</p><h3>{item.title}</h3><p>{item.description}</p><Button asChild variant="outline" size="sm"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title === 'Find opportunities' ? 'Browse job listings' : 'Explore skills'}<ArrowUpRight /></a></Button></article>)}</div></div></section>;
+}
+
+export function CertificationsSection() {
+  return <section id="hands-on-certifications" className="page-section"><div className="portal-container"><div className="section-heading"><div><div className="eyebrow"><Award size={14} />PRACTICE & CREDENTIALS</div><h2>Hands-on Certifications</h2><p>Explore provider labs, learning paths and certification details. Exam fees and eligibility vary by provider.</p></div><span className="section-caption">LEARN BY DOING</span></div><div className="resource-grid">{certificationPaths.map(item => <article key={item.title} className="resource-card"><Award className="text-gold" size={22} /><h3>{item.title}</h3><p>{item.description}</p><Button asChild variant="outline" size="sm"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight /></a></Button></article>)}</div></div></section>;
 }

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ExperimentsExperimentIdRouteImport } from './routes/experiments.$experimentId'
+import { Route as MyExperimentsExperimentIdRouteImport } from './routes/my-experiments.$experimentId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,26 @@ const ExperimentsExperimentIdRoute = ExperimentsExperimentIdRouteImport.update({
   path: '/experiments/$experimentId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyExperimentsExperimentIdRoute =
+  MyExperimentsExperimentIdRouteImport.update({
+    id: '/my-experiments/$experimentId',
+    path: '/my-experiments/$experimentId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
+  '/my-experiments/$experimentId': typeof MyExperimentsExperimentIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
+  '/my-experiments/$experimentId': typeof MyExperimentsExperimentIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,18 +62,30 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
+  '/my-experiments/$experimentId': typeof MyExperimentsExperimentIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/reset-password' | '/experiments/$experimentId'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/experiments/$experimentId'
+    | '/my-experiments/$experimentId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password' | '/experiments/$experimentId'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/experiments/$experimentId'
+    | '/my-experiments/$experimentId'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/reset-password'
     | '/experiments/$experimentId'
+    | '/my-experiments/$experimentId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -72,6 +93,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ExperimentsExperimentIdRoute: typeof ExperimentsExperimentIdRoute
+  MyExperimentsExperimentIdRoute: typeof MyExperimentsExperimentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperimentsExperimentIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/my-experiments/$experimentId': {
+      id: '/my-experiments/$experimentId'
+      path: '/my-experiments/$experimentId'
+      fullPath: '/my-experiments/$experimentId'
+      preLoaderRoute: typeof MyExperimentsExperimentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -112,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ExperimentsExperimentIdRoute: ExperimentsExperimentIdRoute,
+  MyExperimentsExperimentIdRoute: MyExperimentsExperimentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

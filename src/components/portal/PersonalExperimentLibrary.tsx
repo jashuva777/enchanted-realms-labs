@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
-import { BookOpen, Code2, Loader2, Pencil, Play, Plus, Save, Trash2 } from 'lucide-react';
+import { Code2, Loader2, Pencil, Play, Plus, Save, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -59,7 +59,7 @@ export function PersonalExperimentLibrary({ subjectCode }: { subjectCode: Subjec
     setBusy(false);
   }
   async function submit(event: FormEvent) {
-    event.preventDefault(); setBusy(true); setError(''); setStatus('');
+    event.preventDefault(); if (!draft) return; setBusy(true); setError(''); setStatus('');
     try {
       if (editingId) { await saveFn({ data: { id: editingId, subjectCode, experiment: draft } }); setStatus('Changes saved to your private library.'); }
       else { const { id } = await createFn({ data: { subjectCode, experiment: draft } }); setStatus('Experiment saved to your private library.'); await navigate({ to: '/my-experiments/$experimentId', params: { experimentId: id } }); }

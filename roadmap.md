@@ -1,6 +1,6 @@
 # Portal roadmap
 - [ ] Place Subjects between Home and Modules, and add Hands-on Certifications beside Careers.
-- [ ] Finish personal experiment save/compiler, Hackathon, Skill Learn, Careers and new-section wiring.
+- [ ] Finish personal experiment save/compiler, Hackathon, Skill Learn, Careers and certification-section wiring.
 - [ ] Verify the complete navigation, saved private labs, and phone layout.
 - [ ] Place Subjects between Home and Modules, and add Hands-on Certifications beside Careers.
 - [ ] Finish personal experiment save/compiler, Hackathon, Skill Learn, Careers and new-section wiring.

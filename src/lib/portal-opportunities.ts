@@ -22,3 +22,11 @@ export const careerPaths = [
   { title: 'Cloud Data Engineer', description: 'Explore data pipelines, storage, SQL, orchestration, quality checks and managed data services.', focus: 'Data pipelines · SQL · cloud', url: 'https://docs.aws.amazon.com/' },
   { title: 'Find opportunities', description: 'Search current roles and internships, then compare requirements with your project portfolio.', focus: 'Internships · entry-level roles', url: 'https://www.linkedin.com/jobs/' },
 ];
+export const certificationPaths = [
+  { title: 'AWS Training & Certification', description: 'Study AWS cloud skills, explore hands-on learning and review current certification paths.', label: 'AWS certification', url: 'https://aws.amazon.com/certification/' },
+  { title: 'Google Cloud Credentials', description: 'Explore role-based learning paths, practical labs and available cloud credentials.', label: 'Google Cloud credentials', url: 'https://cloud.google.com/learn/certification' },
+  { title: 'Microsoft Credentials', description: 'Find Azure learning paths, practice assessments and Microsoft certification details.', label: 'Microsoft credentials', url: 'https://learn.microsoft.com/credentials/' },
+  { title: 'IBM SkillsBuild', description: 'Browse technology learning and hands-on activities; check the current credential options.', label: 'IBM SkillsBuild', url: 'https://skillsbuild.org/' },
+  { title: 'Cisco Skills for All', description: 'Practice networking and cybersecurity skills through Cisco’s online learning paths.', label: 'Cisco learning', url: 'https://skillsforall.com/' },
+  { title: 'Google Cloud Skills Boost', description: 'Practice cloud tasks in guided labs and review badge requirements.', label: 'Hands-on cloud labs', url: 'https://www.cloudskillsboost.google/' },
+];
