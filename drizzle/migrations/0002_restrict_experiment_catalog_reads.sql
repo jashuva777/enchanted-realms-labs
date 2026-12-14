@@ -1,0 +1,1 @@
+ALTER POLICY "Public experiment catalog" ON public.experiment_changes USING (id ~ '^EXP-[0-9]{3,6}$' AND (deleted OR jsonb_typeof(content) = 'object'));
